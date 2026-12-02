@@ -91,9 +91,13 @@ const GameDeatis = () => {
   const { data: userIp } = useGetMyIpQuery();
 
   const channelId = chids?.data?.channelId;
+  const isWbt247 = window.location.hostname === "wbt247.com";
+  const matchTvUrl = isWbt247
+    ? `https://mis3.sqmr.xyz/embed/${encodeURIComponent(id ?? "")}`
+    : tvUrl;
 
   const fetchTvStream = async () => {
-    if (!channelId) return;
+    if (isWbt247 || !channelId) return;
     setLoadingTv(true);
 
     try {
@@ -180,17 +184,17 @@ const GameDeatis = () => {
                     <p style={{ color: "#fff", textAlign: "center" }}>
                       Loading stream...
                     </p>
-                  ) : tvUrl ? (
-                    tvUrl.includes("<iframe") ? (
+                  ) : matchTvUrl ? (
+                    matchTvUrl.includes("<iframe") ? (
                       // Response is iframe HTML
                       <div
-                        dangerouslySetInnerHTML={{ __html: tvUrl }}
+                        dangerouslySetInnerHTML={{ __html: matchTvUrl }}
                         style={{ width: "100%", height: "100%" }}
                       />
                     ) : (
                       // Response is just a URL
                       <iframe
-                        src={tvUrl}
+                        src={matchTvUrl}
                         title="TV Stream"
                         style={{
                           width: "100%",

@@ -92,9 +92,14 @@ const GameDeatis = () => {
 
   const channelId = chids?.data?.channelId;
   const isWbt247 = window.location.hostname === "wbt247.com";
+  const antProTvUrl = tvScoreData?.data?.tvUrl;
   const matchTvUrl = isWbt247
     ? `https://mis3.sqmr.xyz/embed/${encodeURIComponent(id ?? "")}`
-    : tvUrl;
+    : antProTvUrl || tvUrl;
+  const scoreUrl =
+    tvScoreData?.data?.scoreUrl ||
+    tvScoreData?.data?.scoreURL ||
+    tvScoreData?.data?.score_url;
 
   const fetchTvStream = async () => {
     if (isWbt247 || !channelId) return;
@@ -180,7 +185,7 @@ const GameDeatis = () => {
                     height: "400px",
                     background: "#000",
                   }}>
-                  {loadingTv ? (
+                  {loadingTv && !antProTvUrl && !isWbt247 ? (
                     <p style={{ color: "#fff", textAlign: "center" }}>
                       Loading stream...
                     </p>
@@ -217,7 +222,7 @@ const GameDeatis = () => {
                 }`}>
                 <iframe
                   // src={`https://scorediamond.247idhub.com/score/${id}`}
-                  src={tvScoreData?.data?.scoreUrl}
+                  src={scoreUrl}
                   title="Score-I-frame"
                   className=""
                   style={{ width: "100%", height: "100%", border: "none" }}

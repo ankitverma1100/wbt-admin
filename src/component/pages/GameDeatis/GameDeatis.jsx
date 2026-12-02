@@ -91,7 +91,7 @@ const GameDeatis = () => {
   const { data: userIp } = useGetMyIpQuery();
 
   const channelId = chids?.data?.channelId;
-  const isWbt247 = window.location.hostname === "wbt247.com";
+  const isWbt247 = window.location.hostname.includes("wbt247.com");
   const antProTvUrl = tvScoreData?.data?.tvUrl;
   const matchTvUrl = isWbt247
     ? `https://mis3.sqmr.xyz/embed/${encodeURIComponent(id ?? "")}`

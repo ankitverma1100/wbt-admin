@@ -91,18 +91,15 @@ const GameDeatis = () => {
   const { data: userIp } = useGetMyIpQuery();
 
   const channelId = chids?.data?.channelId;
-  const isWbt247 = window.location.hostname.includes("wbt247.com");
   const antProTvUrl = tvScoreData?.data?.tvUrl;
-  const matchTvUrl = isWbt247
-    ? `https://mis3.sqmr.xyz/embed/${encodeURIComponent(id ?? "")}`
-    : antProTvUrl || tvUrl;
+  const matchTvUrl = antProTvUrl || tvUrl;
   const scoreUrl =
     tvScoreData?.data?.scoreUrl ||
     tvScoreData?.data?.scoreURL ||
     tvScoreData?.data?.score_url;
 
   const fetchTvStream = async () => {
-    if (isWbt247 || !channelId) return;
+    if (!channelId) return;
     setLoadingTv(true);
 
     try {
@@ -185,7 +182,7 @@ const GameDeatis = () => {
                     height: "400px",
                     background: "#000",
                   }}>
-                  {loadingTv && !antProTvUrl && !isWbt247 ? (
+                  {loadingTv && !antProTvUrl ? (
                     <p style={{ color: "#fff", textAlign: "center" }}>
                       Loading stream...
                     </p>

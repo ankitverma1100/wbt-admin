@@ -77,22 +77,22 @@ export const casinoDetailsApi = createApi({
       }),
     }),
     getCasinoBetListByTable: build.query({
-      query: (body) => ({
-        url: `/ant-pro/get-casino-bets-by-tableid`,
+      query: ({ aura, ...body }) => ({
+        url: aura ? `/ant-pro/get-aura-bets-by-tableid` : `/ant-pro/get-casino-bets-by-tableid`,
         method: "POST",
         body,
       }),
     }),
     getCasinoBetByMarket: build.query({
-      query: (body) => ({
-        url: `/ant-pro/casino-bets-by-marketid`,
+      query: ({ aura, ...body }) => ({
+        url: aura ? `/ant-pro/aura-bets-by-marketid` : `/ant-pro/casino-bets-by-marketid`,
         method: "POST",
         body,
       }),
     }),
     getCasinoPnlByDate: build.query({
-      query: (body) => ({
-        url: `ant-pro/get-casino-pnl-by-date`,
+      query: ({ aura, ...body }) => ({
+        url: aura ? `/ant-pro/get-aura-bets-by-date-tableid` : `ant-pro/get-casino-pnl-by-date`,
         method: "POST",
         body,
       }),

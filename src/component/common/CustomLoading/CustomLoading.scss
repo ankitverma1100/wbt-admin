@@ -11,9 +11,39 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+
+  .wbt_loader_halo {
+    position: absolute;
+    inset: 0;
+    border: 3px solid rgba(10, 102, 181, 0.16);
+    border-top-color: #1374bf;
+    border-right-color: #f6ce18;
+    border-radius: 50%;
+    animation: wbt-loader-spin 1.1s linear infinite;
+  }
 
   img {
-    height: 54px;
-    width: 54px;
+    display: block;
+    height: 62px;
+    width: 62px;
+    object-fit: contain;
+    animation: wbt-loader-breathe 1.1s ease-in-out infinite alternate;
   }
+}
+
+@keyframes wbt-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wbt-loader-breathe {
+  to { transform: scale(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading_image .wbt_loader_halo,
+  .loading_image img { animation: none; }
 }

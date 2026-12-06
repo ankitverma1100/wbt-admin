@@ -1,11 +1,11 @@
+/* eslint-disable react/prop-types */
 import { useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
 import { Table } from "antd";
 import { useGetCompletedPlusMinusQuery } from "../../../../store/service/SportDetailServices";
 import CustomLoading from "../../../common/CustomLoading/CustomLoading";
-import "./AndarBaharPlusMinus.scss";
 
-const AndarBaharPlusMinus = () => {
+const AndarBaharPlusMinus = ({ aura = false }) => {
   const nav = useNavigate();
   const handleBackClick = () => {
     nav(-1);
@@ -23,54 +23,39 @@ const AndarBaharPlusMinus = () => {
       userId: userId,
       date: date,
       casinoId: id,
+      aura,
     },
     { refetchOnMountOrArgChange: true }
   );
 
-  const formatNumber = (value) => {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed.toFixed(2) : "0.00";
-  };
-
   const columns = [
     {
-      title: "Username",
-      dataIndex: "userName",
-      key: "userName",
-      render: (text, record) => {
-        const label = record?.userId
-          ? `${text || "-"} (${record.userId})`
-          : text || "-";
-        return (
-          <span
-            className="casino_username"
-            onClick={() => {
-              !record?.userId?.startsWith("C") && setUserId(record?.userId);
-            }}>
-            {label}
-          </span>
-        );
-      },
-    },
-    {
-      title: "Casino Amt.",
-      dataIndex: "amount",
-      key: "amount",
-      align: "center",
+      title: "Code",
+      dataIndex: "userId",
+      key: "userId",
       render: (text) => (
-        <span className={text > 0 ? "green" : text < 0 ? "red" : ""}>
-          {formatNumber(text)}
+        <span
+          style={{ cursor: "pointer" }}
+          onClick={() => {
+            !text?.startsWith("C") && setUserId(text);
+          }}>
+          {text}
         </span>
       ),
     },
     {
-      title: "Total",
+      title: "Name",
+      dataIndex: "userName",
+      key: "userName",
+      render: (text) => <span style={{ fontWeight: 500 }}>{text}</span>,
+    },
+    {
+      title: "Casino Amt",
       dataIndex: "amount",
-      key: "total",
-      align: "center",
+      key: "amount",
       render: (text) => (
-        <span className={text > 0 ? "green" : text < 0 ? "red" : ""}>
-          {formatNumber(text)}
+        <span style={{ color: text > 0 ? "green" : "red" }}>
+          {text?.toFixed(2)}
         </span>
       ),
     },
@@ -78,77 +63,52 @@ const AndarBaharPlusMinus = () => {
       title: "Casino Comm",
       dataIndex: "commission",
       key: "commission",
-      align: "center",
       render: (text) => (
-        <span className={text > 0 ? "green" : text < 0 ? "red" : ""}>
-          {formatNumber(text)}
-        </span>
-      ),
-    },
-    {
-      title: "Total Comm",
-      dataIndex: "commission",
-      key: "totalComm",
-      align: "center",
-      render: (text) => (
-        <span className={text > 0 ? "green" : text < 0 ? "red" : ""}>
-          {formatNumber(text)}
+        <span style={{ color: text > 0 ? "green" : "red" }}>
+          {text?.toFixed(2)}
         </span>
       ),
     },
     {
       title: "Total Amount",
       dataIndex: "total",
-      key: "totalAmount",
-      align: "center",
-      render: (text, record) => {
-        const total = Number(record?.total ?? record?.amount) || 0;
-        const commission = Number(record?.commission) || 0;
-        const totalAmount = total - commission;
-        return (
-          <span
-            className={
-              totalAmount > 0 ? "green" : totalAmount < 0 ? "red" : ""
-            }>
-            {formatNumber(totalAmount)}
-          </span>
-        );
-      },
+      key: "total",
+      render: (text) => (
+        <span style={{ color: text > 0 ? "green" : "red" }}>
+          {text?.toFixed(2)}
+        </span>
+      ),
     },
     {
       title: "My Share",
       dataIndex: "myShare",
       key: "myShare",
-      align: "center",
       render: (text) => (
-        <span className={text > 0 ? "green" : text < 0 ? "red" : ""}>
-          {formatNumber(text)}
+        <span style={{ color: text > 0 ? "green" : "red" }}>
+          {text?.toFixed(2)}
         </span>
       ),
     },
     {
-      title: "Net PL",
+      title: "M.App",
+      dataIndex: "mapp",
+      key: "mapp",
+    },
+    {
+      title: "Net Amount",
       dataIndex: "netAmount",
       key: "netAmount",
-      align: "center",
-      render: (text, record) => {
-        const total = Number(record?.total ?? record?.amount) || 0;
-        const commission = Number(record?.commission) || 0;
-        const fallback = total - commission;
-        const netAmount = Number(text);
-        const value = Number.isFinite(netAmount) ? netAmount : fallback;
-        return (
-          <span className={value > 0 ? "green" : value < 0 ? "red" : ""}>
-            {formatNumber(value)}
-          </span>
-        );
-      },
+      render: (text) => (
+        <span style={{ color: text > 0 ? "green" : "red" }}>
+          {text?.toFixed(2)}
+        </span>
+      ),
     },
   ];
 
   return (
     <>
-      <div className="main_live_section list_supers company_resport_casi andar_bahar_plus_minus">
+      <div className="main_live_section list_supers company_resport_casi">
         <div className="_match">
           <div className="sub_live_section live_report">
             <div
@@ -175,81 +135,54 @@ const AndarBaharPlusMinus = () => {
             pagination={false}
             summary={(pageData) => {
               let totalAmount = 0;
-              let totalTotal = 0;
               let totalCommission = 0;
-              let totalTotalCommission = 0;
-              let totalTotalAmount = 0;
+              let totalTotal = 0;
               let totalMyShare = 0;
               let totalNetAmount = 0;
 
-              pageData.forEach(({ amount, commission, total, myShare, netAmount }) => {
-                const safeAmount = Number(amount) || 0;
-                const safeCommission = Number(commission) || 0;
-                const safeTotal = Number(total) || safeAmount;
-                const safeMyShare = Number(myShare) || 0;
-                const safeNetAmount = Number(netAmount) || 0;
-                const safeTotalAmount = safeTotal - safeCommission;
-
-                totalAmount += safeAmount;
-                totalTotal += safeTotal;
-                totalCommission += safeCommission;
-                totalTotalCommission += safeCommission;
-                totalTotalAmount += safeTotalAmount;
-                totalMyShare += safeMyShare;
-                totalNetAmount += safeNetAmount || safeTotalAmount;
-              });
+              pageData.forEach(
+                ({ amount, commission, total, myShare, netAmount }) => {
+                  totalAmount += amount || 0;
+                  totalCommission += commission || 0;
+                  totalTotal += total || 0;
+                  totalMyShare += myShare || 0;
+                  totalNetAmount += netAmount || 0;
+                }
+              );
 
               return (
                 <Table.Summary.Row className="dateHiglight">
-                  <Table.Summary.Cell index={0} style={{ fontWeight: "bold" }}>
+                  <Table.Summary.Cell
+                    index={0}
+                    colSpan={2}
+                    style={{ fontWeight: "bold" }}>
                     Total
                   </Table.Summary.Cell>
                   <Table.Summary.Cell
-                    index={1}
-                    className={totalAmount > 0 ? "green" : totalAmount < 0 ? "red" : ""}>
-                    {formatNumber(totalAmount)}
-                  </Table.Summary.Cell>
-                  <Table.Summary.Cell
                     index={2}
-                    className={totalTotal > 0 ? "green" : totalTotal < 0 ? "red" : ""}>
-                    {formatNumber(totalTotal)}
+                    className={totalAmount > 0 ? "green" : "red"}>
+                    {totalAmount.toFixed(2)}
                   </Table.Summary.Cell>
                   <Table.Summary.Cell
                     index={3}
-                    className={
-                      totalCommission > 0 ? "green" : totalCommission < 0 ? "red" : ""
-                    }>
-                    {formatNumber(totalCommission)}
+                    className={totalCommission > 0 ? "green" : "red"}>
+                    {totalCommission.toFixed(2)}
                   </Table.Summary.Cell>
                   <Table.Summary.Cell
                     index={4}
-                    className={
-                      totalTotalCommission > 0
-                        ? "green"
-                        : totalTotalCommission < 0
-                        ? "red"
-                        : ""
-                    }>
-                    {formatNumber(totalTotalCommission)}
+                    className={totalTotal > 0 ? "green" : "red"}>
+                    {totalTotal.toFixed(2)}
                   </Table.Summary.Cell>
                   <Table.Summary.Cell
                     index={5}
-                    className={
-                      totalTotalAmount > 0 ? "green" : totalTotalAmount < 0 ? "red" : ""
-                    }>
-                    {formatNumber(totalTotalAmount)}
+                    className={totalMyShare > 0 ? "green" : "red"}>
+                    {totalMyShare.toFixed(2)}
                   </Table.Summary.Cell>
-                  <Table.Summary.Cell
-                    index={6}
-                    className={totalMyShare > 0 ? "green" : totalMyShare < 0 ? "red" : ""}>
-                    {formatNumber(totalMyShare)}
-                  </Table.Summary.Cell>
+                  <Table.Summary.Cell index={6}></Table.Summary.Cell>
                   <Table.Summary.Cell
                     index={7}
-                    className={
-                      totalNetAmount > 0 ? "green" : totalNetAmount < 0 ? "red" : ""
-                    }>
-                    {formatNumber(totalNetAmount)}
+                    className={totalNetAmount > 0 ? "green" : "red"}>
+                    {totalNetAmount.toFixed(2)}
                   </Table.Summary.Cell>
                 </Table.Summary.Row>
               );

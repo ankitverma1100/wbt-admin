@@ -9,6 +9,9 @@ export const titleById = {
   // "61": "20-20 D T L",
   "61": "Teenpatti onday",
   "62": "20-20 Dragon Tiger 2",
+  "58": "32 Cards A",
+  "59": "Poker 20-20",
+  "70": "Baccarat 2",
 };
 
 export const CardTypeByAbrv = {
@@ -54,8 +57,9 @@ export const tableIdtoUrl = {
   "55": "btable",
   // "56": "teen8",
   "57": "Teen",
-  "58": "poker",
+  "58": "card32",
   "59": "poker20",
+  "70": "baccarat2",
   "54": "ab20",
   "62": "dt202",
   // "61": "dtl20",
@@ -196,18 +200,10 @@ export const LetterAndColorById = {
     },
   },
   "58": {
-    "11": {
-      color: redColorForLabel,
-      label: "A",
-    },
-    "21": {
-      color: yellowColorForLabel,
-      label: "B",
-    },
-    "0": {
-      color: whiteColorForLabel,
-      label: "T",
-    },
+    "1": { color: greenColorForLabel, label: "8" },
+    "2": { color: greenColorForLabel, label: "9" },
+    "3": { color: greenColorForLabel, label: "10" },
+    "4": { color: greenColorForLabel, label: "11" },
   },
   "59": {
     "11": {
@@ -252,6 +248,11 @@ export const LetterAndColorById = {
       color: yellowColorForLabel,
       label: "Tie",
     },
+  },
+  "70": {
+    "1": { color: redColorForLabel, label: "P" },
+    "2": { color: greenColorForLabel, label: "B" },
+    "3": { color: whiteColorForLabel, label: "T" },
   },
   // "61": {
   //   "1": {

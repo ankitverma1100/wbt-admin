@@ -11,7 +11,10 @@ import {
   Table,
 } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
-import { useGetCasinoBetByMarketQuery } from "../../../../store/service/CasinoServices";
+import {
+  useGetCasinoBetByMarketQuery,
+  useGetCasinoPnlByDateQuery,
+} from "../../../../store/service/CasinoServices";
 import dayjs from "dayjs";
 import { useLazyFilterbyClientQuery } from "../../../../store/service/supermasteAccountStatementServices";
 import CustomLoading from "../../../common/CustomLoading/CustomLoading";
@@ -66,23 +69,22 @@ const columns = [
   },
 ];
 
-const CasinoProfitAndLossDetails = () => {
+const CasinoProfitAndLossDetails = ({ aura = false }: { aura?: boolean }) => {
   const [clientId, setClientId] = useState("");
   const nav = useNavigate();
   const today = dayjs().format("YYYY-MM-DD");
-  const { id } = useParams();
+  const { id, fromDate, toDate } = useParams();
 
   const userTyep = localStorage.getItem("userType");
 
   const [getClient, result] = useLazyFilterbyClientQuery();
 
-  const {
-    data: casinoData,
-    isLoading,
-    isFetching,
-  } = useGetCasinoBetByMarketQuery({
-    marketId: id,
-  });
+  const diamond = useGetCasinoBetByMarketQuery({ marketId: id }, { skip: aura });
+  const auraBets = useGetCasinoPnlByDateQuery(
+    { fromDate, toDate, tableId: id, aura },
+    { skip: !aura }
+  );
+  const { data: casinoData, isLoading, isFetching } = aura ? auraBets : diamond;
 
   const [dates, setDates] = useState({
     fromDate: today,
@@ -115,19 +117,12 @@ const CasinoProfitAndLossDetails = () => {
       <Card
         style={{ margin: 0, width: "100%" }}
         className="sport_detail"
-        title="Diamond Casino Details"
+        title={`${aura ? "Aura" : "Diamond"} Casino Details`}
         extra={<button onClick={handleBackClick}>Back</button>}>
         <Row className="profit_apply">
           <Col xs={12} xl={6} lg={6} md={12}>
             <div className="profit_date">
-              <RangePicker
-                style={{
-                  marginBottom: "10px",
-                  width: "100%",
-                  borderRadius: "20px",
-                }}
-                onChange={handleRangeChange}
-              />
+              <RangePicker onChange={handleRangeChange} />
             </div>
           </Col>
           <Col xs={12} xl={8} lg={8} md={12}>

@@ -1,8 +1,10 @@
+/* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { Col, notification, Row, Table } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCasiniPlayerListQuery } from "../../../../store/service/SportDetailServices";
 import { convertCode } from "../../../../store/constant";
+import CustomLoading from "../../../common/CustomLoading/CustomLoading";
 
 const column = [
   {
@@ -23,14 +25,14 @@ const clintColumns = [
   },
 ];
 
-const CasinoPLMinus = () => {
+const CasinoPLMinus = ({ aura = false }) => {
   const { date } = useParams();
   const [first, setFirst] = useState([]);
   const [thirdUserid, setThirdUserid] = useState([]);
   const [api, contextHolder] = notification.useNotification(); // ✅ Fixed
   const nav = useNavigate();
 
-  const { data } = useCasiniPlayerListQuery({ date });
+  const { data, isLoading, isFetching } = useCasiniPlayerListQuery({ date, aura });
 
   const handleBackClick = () => {
     nav(-1);
@@ -44,7 +46,7 @@ const CasinoPLMinus = () => {
       return;
     }
 
-    nav(`/casino/110/plus-minus-type`, {
+    nav(aura ? `/aura-casino/ledger/${date}/report` : `/casino/110/plus-minus-type`, {
       state: { thirdUserid, first, date },
     });
   };
@@ -79,7 +81,10 @@ const CasinoPLMinus = () => {
             </div>
           </div>
 
-          <div className="table_section plus_minus_page">
+          <div
+            className="table_section plus_minus_page"
+            style={{ position: "relative" }}>
+            {(isLoading || isFetching) && <CustomLoading />}
             <Row className="de_table" gutter={[32]}>
               <Col lg={12} xs={24}>
                 <Table

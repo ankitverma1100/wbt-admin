@@ -42,6 +42,8 @@ import AndarBaharPlusMinus from "../../pages/AndarBaharDetail/AndarBaharPlusMinu
 import RoulettePlusMinus from "../../pages/RouletteDetail/RoulettePlusMinus/RoulettePlusMinus";
 import GameDeatis from "../../pages/GameDeatis/GameDeatis";
 import CasinoMainPage from "../../pages/Casino/CasinoMainPage";
+import AuraCasinoList from "../../pages/AuraCasino/AuraCasinoList";
+import AuraCasinoView from "../../pages/AuraCasino/AuraCasinoView";
 import FancyBets from "../../pages/sportsdetails/fancyslips/FancyBets";
 import EventProfitLossList from "../../pages/GameDeatis/EventProfitLoss";
 import DisplayGames from "../../pages/MatchLedgerCasino/DisplayGames";
@@ -132,11 +134,16 @@ const Main = () => {
         />
         <Route path="/delete-bet" element={<DeleteBet />} />
         <Route path="/inplay-casino" element={<MatchLedgerCasino />} />
+        <Route path="/aura-casino/inplay" element={<MatchLedgerCasino key="aura" aura />} />
         <Route path="/casino/:id?" element={<CasinoMainPage />} />
+        <Route path="/aura-casino" element={<AuraCasinoList />} />
+        <Route path="/aura-casino/play/:launchId" element={<AuraCasinoView />} />
         <Route
           path="/display-games/:id/:name/:date?"
           element={<DisplayGames />}
         />
+        <Route path="/aura-casino/rounds/:id/:name/:date?" element={<DisplayGames key="aura" aura />} />
+        <Route path="/aura-casino/bets/:id" element={<AllBets key="aura" aura />} />
         <Route path="/all-bets/:id" element={<AllBets />} />
         <Route
           path="/plusminuscasinodeatils/:date"
@@ -151,6 +158,11 @@ const Main = () => {
           element={<AndarBaharPlusMinus />}
         />
         <Route path="/casinoprofitandloss" element={<CasinoProfitAndLoss />} />
+        <Route path="/aura-casino/details" element={<CasinoProfitAndLoss key="aura" aura />} />
+        <Route path="/aura-casino/details/:id/:fromDate/:toDate" element={<CasinoProfitAndLossDetails key="aura" aura />} />
+        <Route path="/aura-casino/ledger/:date" element={<CasinoPLMinus key="aura" aura />} />
+        <Route path="/aura-casino/ledger/:date/report" element={<RoulettePlusMinus key="aura" aura />} />
+        <Route path="/aura-casino/plus-minus/:date/:id" element={<AndarBaharPlusMinus key="aura" aura />} />
         <Route
           path="/casinoprofitandloss/:id"
           element={<CasinoProfitAndLossDetails />}
@@ -194,6 +206,7 @@ const Main = () => {
           element={<SuperAgentLimitDetails />}
         />
         <Route path="/completed-casino" element={<CasinoPandLDetail />} />
+        <Route path="/aura-casino/completed" element={<CasinoPandLDetail key="aura" aura />} />
         <Route path="/client/create-super/:id?" element={<NewCreateUser />} />
         <Route path="/rules" element={<Rulespage />} />
         <Route

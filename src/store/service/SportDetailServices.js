@@ -167,18 +167,18 @@ export const sportDetailsApi = createApi({
       },
     }),
     casiniPlayerList: build.query({
-      query: (body) => {
+      query: ({ aura, ...body }) => {
         return {
-          url: `casino/get-casino-player-table-list`,
+          url: aura ? `casino/get-aura-player-table-list` : `casino/get-casino-player-table-list`,
           method: "POST",
           body,
         };
       },
     }),
     getCasinoLedger: build.query({
-      query: (body) => {
+      query: ({ aura, ...body }) => {
         return {
-          url: `casino/get-casino-ledger`,
+          url: aura ? `casino/get-aura-ledger` : `casino/get-casino-ledger`,
           method: "POST",
           body,
         };
@@ -265,9 +265,9 @@ export const sportDetailsApi = createApi({
       },
     }),
     getCompletdCasino: build.query({
-      query: (body) => {
+      query: ({ aura, ...body }) => {
         return {
-          url: `/ant-pro/get-completed-casino-detail`,
+          url: aura ? `/ant-pro/get-completed-aura-detail` : `/ant-pro/get-completed-casino-detail`,
           method: "POST",
           body,
         };
@@ -328,9 +328,9 @@ export const sportDetailsApi = createApi({
       },
     }),
     getCompletedPlusMinus: build.query({
-      query: (body) => {
+      query: ({ aura, ...body }) => {
         return {
-          url: `/ant-pro/get-completed-casino-plusminus`,
+          url: aura ? `/ant-pro/get-completed-aura-plusminus` : `/ant-pro/get-completed-casino-plusminus`,
           method: "POST",
           body,
         };

@@ -1,14 +1,16 @@
+/* eslint-disable react/prop-types */
 import { Card, Table } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGetCasinoBetByMarketQuery } from "../../../store/service/CasinoServices";
 import { render } from "react-dom";
 import CustomLoading from "../../common/CustomLoading/CustomLoading";
 
-const AllBets = () => {
+const AllBets = ({ aura = false }) => {
   const { id } = useParams();
 
   const { data, isLoading, isFetching } = useGetCasinoBetByMarketQuery({
     marketId: id,
+    ...(aura && { aura, isActive: true }),
   });
 
   const nav = useNavigate();

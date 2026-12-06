@@ -17,7 +17,7 @@ import {
 } from "@ant-design/icons";
 import { imgUrl } from "../../../store/constant";
 
-const rootSubmenuKeys = ["1", "2", "3", "4", "5", "6", "7"];
+const rootSubmenuKeys = ["1", "2", "3", "4", "5", "6", "7", "aura"];
 
 const Sidebar = (props) => {
   const { collapsed } = props;
@@ -197,6 +197,17 @@ const Sidebar = (props) => {
                 {
                   label: <Link to="/casinoprofitandloss">Casino Details</Link>,
                 },
+              ],
+            },
+            {
+              key: "aura",
+              icon: <PlayCircleOutlined />,
+              label: <div>Aura Casino</div>,
+              children: [
+                { label: <Link to="/aura-casino/inplay">Inplay Casino</Link> },
+                { label: <Link to="/aura-casino/completed">Completed Casino</Link> },
+                { label: <Link to="/aura-casino/details">Casino Details</Link> },
+                { label: <Link to="/aura-casino">Aura Games</Link> },
               ],
             },
               {
@@ -693,6 +704,17 @@ const Sidebar = (props) => {
                       </Link>
                     ),
                   },
+                ],
+              },
+              {
+                key: "aura",
+                icon: <PlayCircleOutlined />,
+                label: <div>Aura Casino</div>,
+                children: [
+                  { label: <Link to="/aura-casino/inplay" onClick={() => props?.action()}>Inplay Casino</Link> },
+                  { label: <Link to="/aura-casino/completed" onClick={() => props?.action()}>Completed Casino</Link> },
+                  { label: <Link to="/aura-casino/details" onClick={() => props?.action()}>Casino Details</Link> },
+                  { label: <Link to="/aura-casino" onClick={() => props?.action()}>Aura Games</Link> },
                 ],
               },
               {

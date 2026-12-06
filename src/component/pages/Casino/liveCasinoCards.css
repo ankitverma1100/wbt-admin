@@ -1,0 +1,27 @@
+.casino-live-cards { color: #fff; font-family: Arial, sans-serif; text-shadow: 0 1px 1px #000; width: max-content; max-width: 100%; }
+.casino-live-cards section { margin: 0 0 4px; }
+.casino-live-cards__label { color: #fff; font-size: 15px; font-weight: 800; line-height: 1.15; text-transform: uppercase; white-space: nowrap; }
+.casino-live-cards__label.is-leading { color: #168942; }
+.casino-live-cards__score { color: #ffcb05; }
+.casino-live-cards__row { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 3px; }
+.casino-live-cards__card { display: block; flex: 0 0 auto; width: 36px; height: 45px; object-fit: fill; border: 1px solid #d7c34c; background: #fff; }
+.casino-live-cards__card.is-face { animation: casino-card-reveal .5s ease both; }
+.casino-live-cards--card32 .casino-live-cards__row { margin-left: 32px; }
+.casino-live-cards__players { display: grid; grid-template-columns: repeat(2, max-content); gap: 16px; }
+.casino-live-cards--poker20 .casino-live-cards__players { margin-bottom: 4px; }
+.casino-live-cards--baccarat2 section { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.casino-live-cards--baccarat2 .casino-live-cards__label { width: 64px; font-size: 12px; }
+@keyframes casino-card-reveal { from { transform: rotateY(85deg); opacity: .45; } to { transform: rotateY(0); opacity: 1; } }
+@media (max-width: 480px) {
+  .casino-live-cards__label { font-size: 11px; }
+  .casino-live-cards__card { width: 26px; height: 35px; }
+  .casino-live-cards__players { gap: 10px; }
+  .casino-live-cards--card32 .casino-live-cards__row { margin-left: 24px; }
+  .casino-live-cards--baccarat2 .casino-live-cards__label { width: 48px; font-size: 10px; }
+  .casino-live-cards--baccarat2 section { gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .casino-live-cards__card.is-face { animation: none; } }
+@media (max-width: 380px) {
+  .casino-live-cards--card32 .casino-live-cards__row { margin-left: 14px; gap: 2px; }
+  .casino-live-cards--card32 .casino-live-cards__card { width: 20px; height: 28px; }
+}

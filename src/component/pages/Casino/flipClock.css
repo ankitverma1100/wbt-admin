@@ -1,0 +1,12 @@
+.casino-flip-clock { position: absolute; right: 12px; bottom: 12px; z-index: 6; display: flex; gap: 8px; pointer-events: none; font-family: Arial, sans-serif; }
+.casino-flip-clock__tile { position: relative; display: grid; place-items: center; width: 40px; height: 60px; overflow: hidden; border-radius: 6px; background: #2c3e50; box-shadow: 0 2px 4px #0008; color: #fff; font-size: 50px; font-weight: 700; line-height: 1; text-align: center; perspective: 240px; }
+.casino-flip-clock__tile::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #182634; z-index: 3; }
+.casino-flip-clock__number, .casino-flip-clock__old, .casino-flip-clock__new { display: grid; place-items: center; width: 100%; height: 100%; }
+.casino-flip-clock__transition { position: absolute; inset: 0; z-index: 2; transform-style: preserve-3d; }
+.casino-flip-clock__old, .casino-flip-clock__new { position: absolute; inset: 0; background: #2c3e50; backface-visibility: hidden; animation-duration: .55s; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+.casino-flip-clock__old { animation-name: casino-flip-out; }
+.casino-flip-clock__new { animation-name: casino-flip-in; }
+@keyframes casino-flip-out { 0% { transform: rotateX(0); } 50%, 100% { transform: rotateX(-90deg); } }
+@keyframes casino-flip-in { 0%, 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+@media (max-width: 480px) { .casino-flip-clock { right: 6px; bottom: 6px; } }
+@media (prefers-reduced-motion: reduce) { .casino-flip-clock__transition { display: none; } }

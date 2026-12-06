@@ -1,96 +1,139 @@
-import { useMemo, useState } from "react";
-import { Card, Empty } from "antd";
+/* eslint-disable react/prop-types */
+import { useState } from "react";
+import { Card, Col, DatePicker, Empty, Row } from "antd";
 import { useNavigate } from "react-router-dom";
 import { useGetCasinoPnlByDateQuery } from "../../../../store/service/CasinoServices";
 import dayjs from "dayjs";
+import { auraTables } from "../../AuraCasino/auraCasinoData";
 import CustomLoading from "../../../common/CustomLoading/CustomLoading";
-import "./CasinoProfitAndLoss.scss";
 
-const CasinoProfitAndLoss = () => {
+const { RangePicker } = DatePicker;
+
+const CasinoProfitAndLoss = ({ aura = false }) => {
   const nav = useNavigate();
   const today = dayjs().format("YYYY-MM-DD");
-  const twoWeeksAgo = dayjs().subtract(14, "day").format("YYYY-MM-DD");
 
-  const [dates] = useState({
-    fromDate: twoWeeksAgo,
+  const [dates, setDates] = useState({
+    fromDate: today,
     toDate: today,
   });
 
-  const { data, isLoading, isFetching } = useGetCasinoPnlByDateQuery(dates);
+  // Aura has no list endpoint (get-aura-bets-by-date-tableid needs a tableId), so list the local tables.
+  const { data, refetch: diamondRefetch, isLoading, isFetching } =
+    useGetCasinoPnlByDateQuery(dates, { skip: aura });
+  const refetch = aura ? () => {} : diamondRefetch;
+  const rows = aura
+    ? auraTables.map((game) => ({ key: game.gameId, tableId: game.gameId, eventName: game.name }))
+    : data?.data?.[0]?.dataList;
 
   const handleBackClick = () => {
     nav(-1);
   };
 
-  const rows = useMemo(() => {
-    const fromLabel = dayjs(dates.fromDate).format("DD-MM-YYYY");
-    const toLabel = dayjs(dates.toDate).format("DD-MMM-YYYY").toUpperCase();
-    return (data?.data || []).flatMap((group) =>
-      (group?.dataList || []).map((item) => ({
-        key: `${group?.date}-${item?.marketId}-${item?.tableId}`,
-        title: `${fromLabel} ${item?.eventName}-${toLabel}`,
-        pnl: Number(item?.pnl || 0),
-        exposure: Number(item?.exposure || 0),
-        clientpnl: Number(item?.clientpnl || 0),
-      }))
-    );
-  }, [data, dates.fromDate, dates.toDate]);
+  const handleRangeChange = (value) => {
+    if (value) {
+      setDates({
+        fromDate: value[0].format("YYYY-MM-DD"),
+        toDate: value[1].format("YYYY-MM-DD"),
+      });
+    }
+  };
 
-  const totalNetPl = useMemo(
-    () => rows.reduce((acc, row) => acc + row.pnl + row.clientpnl, 0),
-    [rows]
-  );
+  const handleTodayClick = () => {
+    setDates({
+      fromDate: today,
+      toDate: today,
+    });
+    refetch();
+  };
 
   return (
-    <div className="match_slip casino_pnl_page">
+    <div className="match_slip casino_diamond">
       <Card
         style={{ margin: 0, width: "100%" }}
         className="sport_detail"
-        title="CASINO PROFIT LOSS"
+        title={`${aura ? "Aura" : "Diamond"} Casino Details`}
         extra={<button onClick={handleBackClick}>Back</button>}>
+        <Row className="profit_apply">
+          <Col xs={12} xl={6} lg={6} md={12}>
+            <div className="profit_date">
+              <RangePicker onChange={handleRangeChange} />
+            </div>
+          </Col>
+          <Col xs={8} xl={4} lg={4} md={8} className="btn_apply">
+            <button
+              className="ant-btn-danger"
+              onClick={() => refetch()}
+              style={{ whiteSpace: "wrap" }}>
+              Apply
+            </button>
+            <button
+              className="apply_btn1"
+              onClick={handleTodayClick}
+              style={{ whiteSpace: "wrap" }}>
+              Today P/L
+            </button>
+          </Col>
+        </Row>
+
         <div className="table_section statement_tabs_data">
           {(isLoading || isFetching) && <CustomLoading />}
-          <div className="pnl_total">
-            <span className="total_label">TOTAL:</span>
-            <span className="total_value">{totalNetPl.toFixed(2)}</span>
-          </div>
           <table>
             <thead>
               <tr>
-                <th>TITLE</th>
-                <th>PL</th>
-                <th>COMM+</th>
-                <th>COMM-</th>
-                <th>NET PL</th>
+                <th>Game Id</th>
+                <th>Type</th>
+                {!aura && (
+                  <>
+                    <th>Exposer</th>
+                    <th>P/L</th>
+                    <th>Client P/L</th>
+                  </>
+                )}
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => {
-                const commPlus = Math.max(row.exposure, 0);
-                const commMinus = Math.abs(Math.min(row.exposure, 0));
-                const netPl = row.pnl + row.clientpnl;
-                return (
-                  <tr key={row.key}>
-                    <td className="title_cell">{row.title}</td>
-                    <td className={row.pnl > 0 ? "num pos" : "num neg"}>
-                      {row.pnl.toFixed(2)}
-                    </td>
-                    <td className="num pos">
-                      {commPlus.toFixed(2)}
-                    </td>
-                    <td className="num neg">
-                      {commMinus.toFixed(2)}
-                    </td>
-                    <td className={netPl > 0 ? "num pos" : "num neg"}>
-                      {netPl.toFixed(2)}
-                    </td>
-                  </tr>
-                );
-              })}
+              {rows?.map((res) => (
+                <tr key={res?.key}>
+                  <td>{res?.tableId}</td>
+                  <td>{res?.eventName}</td>
+                  {!aura && (
+                    <>
+                      <td>{res?.exposure?.toFixed(2)}</td>
+                      <td>{res?.clientpnl?.toFixed(2)}</td>
+                      <td>{res?.pnl?.toFixed(2)}</td>
+                    </>
+                  )}
+                  <td>
+                    <span
+                      onClick={() =>
+                        nav(
+                          aura
+                            ? `/aura-casino/details/${res?.tableId}/${dates.fromDate}/${dates.toDate}`
+                            : `/casinoprofitandloss/${res?.marketId}`
+                        )
+                      }
+                      style={{
+                        backgroundColor: "rgb(16, 142, 233)",
+                        borderRadius: "0px",
+                        marginBottom: "8px",
+                        color: "#fff",
+                        margin: "0 8px 0 0",
+                        padding: "4px 7px",
+                        fontSize: "12px",
+                        cursor: "pointer",
+                        whiteSpace: "nowrap",
+                      }}>
+                      Show View
+                    </span>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
 
-          {!rows.length && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />}
+          {!rows?.length && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />}
         </div>
       </Card>
     </div>

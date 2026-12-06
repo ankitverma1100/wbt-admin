@@ -1,15 +1,20 @@
+/* eslint-disable react/prop-types */
 import { Card, Table } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
 import { useGetCasinoBetListByTableQuery } from "../../../store/service/CasinoServices";
 import moment from "moment";
 import CustomLoading from "../../common/CustomLoading/CustomLoading";
 
-const DisplayGames = () => {
+const DisplayGames = ({ aura = false }) => {
   const nav = useNavigate();
   const { id, name, date } = useParams();
+  // Rounds carry no start time, so show when the page was opened.
+  const [loadedAt] = useState(() => moment().format("YYYY-MM-DD hh:mm:ss A"));
   const { data, isLoading, isFetching } = useGetCasinoBetListByTableQuery({
     tableId: id,
     isActive: true,
+    aura,
   });
 
   const totalPnl = data?.data?.reduce((acc, item) => {
@@ -18,8 +23,8 @@ const DisplayGames = () => {
   const columns = [
     {
       title: "S no.",
-      dataIndex: "roundId",
-      key: "roundId",
+      key: "sno",
+      render: (_, __, index) => index + 1,
     },
     {
       title: "Game ID",
@@ -30,7 +35,7 @@ const DisplayGames = () => {
       title: "Started AT",
       dataIndex: "date",
       key: "date",
-      render: () => <span>{moment().format("YYYY-MM-DD HH:mm:ss A")}</span>,
+      render: () => <span>{loadedAt}</span>,
     },
     {
       title: "Plus/Minus",
@@ -43,7 +48,7 @@ const DisplayGames = () => {
       key: "action",
       render: (text, record) => (
         <button
-          onClick={() => nav(`/all-bets/${record.roundId}`)}
+          onClick={() => nav(`/${aura ? "aura-casino/bets" : "all-bets"}/${record.roundId}`)}
           type="button"
           className="ant-btn  ant-btn-sm gx-text-white gx-border-redius0"
           style={{
@@ -61,7 +66,7 @@ const DisplayGames = () => {
     },
   ];
   return (
-    <div className="match_slip">
+    <div className="match_slip match_ledger">
       <Card
         className="sport_detail team_name"
         title={`${name} ${date ? date : ""}`}

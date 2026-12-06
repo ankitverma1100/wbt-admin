@@ -1,8 +1,10 @@
+/* eslint-disable react/prop-types */
 import { useLocation, useNavigate } from "react-router-dom";
 import "./RoulettePlusMinus.scss";
 import { useEffect, useState } from "react";
 import { Spin } from "antd";
 import { useGetCasinoLedgerQuery } from "../../../../store/service/SportDetailServices";
+import CustomLoading from "../../../common/CustomLoading/CustomLoading";
 import LedgerDataAdminCasino from "./LedgerDataCasino/LedgerDataAdminCasino";
 import LedgerdataSubAdminCasino from "./LedgerDataCasino/LedgerdataSubAdminCasino";
 import LedgerdataSuperMasterCasino from "./LedgerDataCasino/LedgerdataSuperMasterCasino";
@@ -11,7 +13,7 @@ import LedgerdataAgentCasino from "./LedgerDataCasino/LedgerdataAgentCasino";
 import LedgerDataComponentSuperCasino from "./LedgerDataCasino/LedgerDataComponentSuperCasino";
 // import { useCasinoBetListNewQuery } from "../../../../store/service/CasinoServices"; // Comment out or remove this import
 
-const RoulettePlusMinus = () => {
+const RoulettePlusMinus = ({ aura = false }) => {
   const nav = useNavigate();
   const handleBackClick = () => {
     nav(-1);
@@ -19,10 +21,11 @@ const RoulettePlusMinus = () => {
 
   const { state } = useLocation();
 
-  const { data: ledgerData } = useGetCasinoLedgerQuery({
+  const { data: ledgerData, isLoading, isFetching } = useGetCasinoLedgerQuery({
     date: state?.date,
     gameIdList: state?.first,
     userIdList: state?.thirdUserid,
+    aura,
   });
 
 
@@ -61,7 +64,8 @@ const RoulettePlusMinus = () => {
             </div>
           </div>
         </div>
-        <div>
+        <div style={{ position: "relative", minHeight: 120 }}>
+          {(isLoading || isFetching) && <CustomLoading />}
           {/* <div
             className="table_section"
             style={{ overflowX: "auto", position: "relative" }}>

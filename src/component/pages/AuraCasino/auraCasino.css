@@ -1,0 +1,13 @@
+.wbt-aura{padding:18px;background:var(--bg-color,#f2f6fc);min-height:100vh}.wbt-aura__heading{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--primary-color,#095cae);color:white;padding:12px 16px}.wbt-aura__heading h1{font-size:20px;margin:0;color:inherit}.wbt-aura__heading a{color:white}.wbt-aura__tabs,.wbt-aura__games{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.wbt-aura__tabs a,.wbt-aura__games a{padding:8px 12px;border-radius:5px;background:white;border:1px solid #c7d7e7;color:#123b67}.wbt-aura iframe{display:block;width:100%;height:min(78vh,850px);min-height:520px;border:0;background:#000}@media(max-width:480px){.wbt-aura{padding:8px}.wbt-aura__heading h1{font-size:16px}.wbt-aura iframe{min-height:480px}}
+
+.wbt-aura, .wbt-aura * { box-sizing: border-box; }
+.wbt-aura { min-width: 0; max-width: 100%; overflow-x: hidden; }
+.wbt-aura h1 { min-width: 0; overflow-wrap: anywhere; }
+.wbt-aura iframe { max-width: 100%; }
+.wbt-aura__tabs{display:flex;gap:16px;overflow-x:auto;padding:10px 0}.wbt-aura__tabs button{flex:0 0 auto;padding:9px 4px;border:0;border-bottom:2px solid transparent;background:transparent;color:#123b67;cursor:pointer}.wbt-aura__tabs button.active{border-bottom-color:#095cae;font-weight:700}.wbt-aura__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:12px 0}.wbt-aura__tile{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #c7d7e7;border-radius:6px;background:#fff;color:#123b67;text-align:center;text-decoration:none}.wbt-aura__tile img,.wbt-aura__art{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#e9f1f9}.wbt-aura__art{display:grid;place-items:center;background:radial-gradient(circle,#1876cf,#073b70);color:#fff;font-size:48px}.wbt-aura__tile>span:last-child{padding:7px 4px;font-size:12px;font-weight:600}
+@media(max-width:480px){.wbt-aura__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:350px){.wbt-aura__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 480px) {
+  .wbt-aura header, .wbt-aura__heading { flex-wrap: wrap; }
+  .wbt-aura header a, .wbt-aura__heading a { flex: 0 0 auto; }
+  .wbt-aura nav a, .wbt-aura__tabs a, .wbt-aura__games a { min-width: 0; overflow-wrap: anywhere; }
+}

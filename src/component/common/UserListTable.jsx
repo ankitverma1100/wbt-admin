@@ -29,6 +29,7 @@ import {
   useSuperuserListMutation,
   useUserBetLockMutation,
   useUserCasinoLockMutation,
+  useUserAuraLockMutation,
   useUserMatkaLockMutation,
 } from "../../store/service/supermasteAccountStatementServices";
 import {
@@ -120,6 +121,7 @@ const UserListTable = ({
   const [getBetLock] = useUserBetLockMutation();
   const [getUserActiveDeactive] = useGetUserActiveDeactiveMutation();
   const [getCasinoLock] = useUserCasinoLockMutation();
+  const [getAuraLock] = useUserAuraLockMutation();
   const [getMatkaLock] = useUserMatkaLockMutation();
   const [
     getPartnershipData,
@@ -243,6 +245,27 @@ const UserListTable = ({
       );
     } finally {
       setBlockActionLoading((prev) => ({ ...prev, casino: false }));
+    }
+  };
+
+  const handleBlockAura = async (res) => {
+    setBlockActionLoading((prev) => ({ ...prev, aura: true }));
+    try {
+      const result = await getAuraLock({
+        userId: res?.userId,
+        isLock: !res?.auraBetLock,
+      }).unwrap();
+      if (result?.status) {
+        openNotification(result?.message);
+        fetchData();
+        resetDropdownStates();
+      } else {
+        openNotificationError(result?.message);
+      }
+    } catch (error) {
+      openNotificationError(error?.data?.message || error?.message || "Something went wrong");
+    } finally {
+      setBlockActionLoading((prev) => ({ ...prev, aura: false }));
     }
   };
 
@@ -901,7 +924,7 @@ const UserListTable = ({
           open={isBlockActionsModalOpen}
           onCancel={handleCloseBlockActionsModal}
           footer={null}>
-          <div style={{ display: "flex", gap: 12, marginTop: 8, minHeight: 140 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 8, minHeight: 140 }}>
             <div
               style={{
                 display: "flex",
@@ -947,6 +970,14 @@ const UserListTable = ({
                 {selectedBlockUser?.matkaBetLock ? "Unblock" : "Block"} Matka
               </Button>
             </div>
+            <Button
+              type="text"
+              style={{ background: "transparent", border: "1px solid #d9d9d9", boxShadow: "none" }}
+              loading={blockActionLoading.aura}
+              onClick={() => handleBlockAura(selectedBlockUser)}
+              disabled={!selectedBlockUser || blockActionLoading.aura}>
+              {selectedBlockUser?.auraBetLock ? "UnBlock Aura" : "Block Aura"}
+            </Button>
           </div>
         </Modal>
         <Exposure openExp={openExp} setOpenExp={setOpenExp} userId={userId} />

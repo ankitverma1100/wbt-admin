@@ -14,6 +14,7 @@ import TeenPattiOneDay from "./TeenPattiOneDay";
 import NonDeclare from "./NonDeclare";
 import Result from "./Result";
 import { useGetCasinoBetListQuery } from "../../../store/service/CasinoServices";
+import AdditionalCasinoMarkets from "./AdditionalCasinoMarkets";
 
 const CasinoMainPage = () => {
   const nav = useNavigate();
@@ -73,7 +74,7 @@ const CasinoMainPage = () => {
         className="sport_detail team_name"
         style={{ margin: 0, width: "100%" }}>
         <Card bordered>
-          <Row className="casino_main_row" gutter={[24, 24]}>
+          <Row className={`casino_main_row ${["58", "59", "70"].includes(id) ? "extra-casino-page" : ""}`} gutter={[24, 24]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={12}>
               <div className="gx-news-itemgnn">
                 <div className="">
@@ -109,6 +110,7 @@ const CasinoMainPage = () => {
                       {id === "52" || (id === "62" && <DT20 odds={odds?.t2} />)}
                       {id === "53" && <Lucky7B odds={odds?.t2} t1={odds?.t1?.[0]} />}
                       {id === "61" && <TeenPattiOneDay odds={odds} />}
+                      {["58", "59", "70"].includes(id) && <AdditionalCasinoMarkets gameId={id} runners={odds?.t2} round={odds?.t1?.[0]} />}
                     </div>
                   </div>
                 </div>

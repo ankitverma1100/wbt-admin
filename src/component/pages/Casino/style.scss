@@ -446,6 +446,25 @@
   }
 }
 
+@media (max-width: 480px) {
+  .casino_oddsss:has(.extra-casino-page) {
+    max-width: 100%;
+    min-width: 0;
+
+    .ant-card, .ant-card-body, .casino_main_row, .casino_main_row > .ant-col,
+    .gx-news-itemgnn, .gx-news-content, .casino_odds_section {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .gx-news-content { padding: 8px; }
+    .casino_subheader { padding: 8px; gap: 6px; }
+    .casino_subheader-title { min-width: 0; gap: 6px; flex-wrap: wrap; }
+    .casino_subheader-title-round { overflow-wrap: anywhere; }
+    .casino_bets_table .ant-table-content { overflow-x: auto; }
+  }
+}
+
 .total_extra {
   font-size: 28px;
   color: #fff;

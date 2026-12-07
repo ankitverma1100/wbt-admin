@@ -4,6 +4,8 @@ import { useParams } from "react-router-dom";
 import MoreEvent from "./MoreEvent/MoreEvent";
 import CompeleteFancy from "./compeleteFancy/CompeleteFancy";
 import { useEventDetailQuery } from "../../../../store/service/eventDetailServices";
+import { useOddsSocket } from "../../../../store/service/useOddsSocket";
+import { FANCY_GROUPS } from "../../../../store/constant";
 import ScoreCard from "./ScoreCard/ScoreCard";
 import { useEffect, useState } from "react";
 import FancyData from "./FancyData/FancyData";
@@ -25,8 +27,9 @@ const LiveReport = () => {
 
   const { id, id1 } = useParams();
 
+  const oddsLive = useOddsSocket(id);
   const { data, isLoading } = useEventDetailQuery(id, {
-    pollingInterval: 1000,
+    pollingInterval: oddsLive ? 0 : 1000,
   });
 
   useEffect(() => {
@@ -309,10 +312,9 @@ const LiveReport = () => {
             data={data?.Bookmaker}
           />
           {data &&
-            Object.keys(data).map(
+            FANCY_GROUPS.map(
               (key) =>
-                data[key].length !== 0 &&
-                key != "Odds" && (
+                !!data[key]?.length && (
                   <FancyData
                     key={key}
                     handleBets={handleBets}

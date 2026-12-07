@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/dist/query/react";
 export const activeMatchesApi = createApi({
   reducerPath: "activeMatchesApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "https://oddsapi.247idhub.com",
+    baseUrl: import.meta.env.VITE_ODDS_API,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem("token");
       headers.set("Authorization", `Bearer ${token}`);

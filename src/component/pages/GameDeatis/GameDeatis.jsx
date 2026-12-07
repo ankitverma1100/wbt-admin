@@ -4,6 +4,7 @@ import FancyBets from "../sportsdetails/livereport/fancyBets/FancyBets";
 import CompletedFancy from "./CompletedFancy";
 import { useEffect, useState } from "react";
 import { useEventDetailQuery } from "../../../store/service/eventDetailServices";
+import { useOddsSocket } from "../../../store/service/useOddsSocket";
 import FancyData from "./FancyData";
 import {
   useLazyOddsQuPnlMyQuery,
@@ -24,7 +25,8 @@ const GameDeatis = () => {
   const [tvUrl, setTvUrl] = useState(null);
   const [loadingTv, setLoadingTv] = useState(false);
   const { id } = useParams();
-  const { data } = useEventDetailQuery(id ?? "", { pollingInterval: 1000 });
+  const oddsLive = useOddsSocket(id);
+  const { data } = useEventDetailQuery(id ?? "", { pollingInterval: oddsLive ? 0 : 1000 });
   const [trigger, { data: oddsPnl }] = useLazyOddsQuPnlQuery();
   const [triggerMy, { data: oddsPnlMy }] = useLazyOddsQuPnlMyQuery();
   const [fancyId, setFancyId] = useState("");

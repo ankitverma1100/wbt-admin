@@ -6,6 +6,7 @@ import {
   useGetSessionBetMutation,
 } from "../../../store/service/SportDetailServices";
 import { useParams } from "react-router-dom";
+import { FANCY_GROUPS } from "../../../store/constant";
 
 const FancyData = ({ data }) => {
   const { id } = useParams();
@@ -39,13 +40,7 @@ const FancyData = ({ data }) => {
   return (
     <>
       {data &&
-        Object.entries(data)
-          ?.sort(
-            ([, a], [, b]) =>
-              Number(a?.[0]?.srno ?? 0) - Number(b?.[0]?.srno ?? 0)
-          )
-          .map(([item, values]) => {
-            if (["Odds", "Bookmaker"].includes(item)) return null;
+        FANCY_GROUPS.map((item) => [item, data[item]]).map(([item, values]) => {
 
             // const filteredValues = values?.filter((fancy) =>
             //   activeFancyIds.has(fancy?.sid)
@@ -67,7 +62,7 @@ const FancyData = ({ data }) => {
                           <div className="ant-table-content">
                             <table style={{ tableLayout: "auto" }}>
                               <colgroup>
-                                <col style={{ width: "60%" }} />http://localhost:5174/dashboard
+                                <col style={{ width: "60%" }} />
                                 <col style={{ width: "20%" }} />
                                 <col style={{ width: "20%" }} />
                               </colgroup>
@@ -79,9 +74,9 @@ const FancyData = ({ data }) => {
                                         {item == 'Fancy2' ? 'Fancy (Comm.)' : item} 
                                       </span>
                                       <span style={{ whiteSpace: "nowrap" }}>
-                                        Min: 100
+                                        Min: {values?.[0]?.minBet ?? "-"}
                                         <br />
-                                        Max: 200000
+                                        Max: {values?.[0]?.maxBet ?? "-"}
                                       </span>
                                     </div>
                                   </th>

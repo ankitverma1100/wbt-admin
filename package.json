@@ -26,6 +26,7 @@
     "react-router-dom": "^6.12.1",
     "react-scroll": "^1.8.9",
     "sass": "^1.63.3",
+    "socket.io-client": "^4.8.4",
     "swiper": "^11.2.10"
   },
   "devDependencies": {
